@@ -41,3 +41,5 @@ plt.title(f"{channel} test data (red = real faults)")
 plt.xlabel("time step")
 plt.ylabel("sensor reading")
 plt.show()
+
+#to see the results run python explore.py
