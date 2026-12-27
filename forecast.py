@@ -14,5 +14,5 @@ naive = X[:, -1, 0] #the naive guess. for every window (:) tae the last step (-1
 print("naive MSE:", ((y - naive) ** 2).mean())
 print("LSTM  MSE:", ((y - pred) ** 2).mean())
 
-error = abs(y - pred) #y is the prediction (next reading). abs removes the (-) sign, so a guess that's too high & one that's too low count the same
+error = abs(y - pred) #y is the real next reading. pred is the model's prediction. abs removes the (-) sign, so a guess that's too high & one that's too low count the same
 np.save("p1_error.npy", error) #saves those errors to a file called p1_error.npy, so the next step can open them without running the model again
