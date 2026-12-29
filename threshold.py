@@ -54,6 +54,8 @@ groups = find_groups(time[is_fault]) #joins the 206 readings into 1 fault
 for start, end in groups:
     print("fault from", start, "to", end)
 
+np.save("p1_faults.npy", groups) #save faults
+
 plt.figure(figsize=(14, 4)) #makes a wide, short chart
 plt.plot(time, smooth, linewidth=0.8) #draws the smoothed errors (blue line)
 plt.axhline(high, color="green") #draws the 2 limits (green lines)
