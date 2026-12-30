@@ -16,7 +16,7 @@ def find_groups(fault_times): #fault_times is the list of fault readings we give
     return groups
 
 #prepare the numbers
-error = np.load("p1_error.npy") #opens the 8,255 errors saved by forecast.py
+error = np.load("p1_error10.npy") #opens the 8,255 errors saved by forecast10.py
 time = np.arange(250, 250 + len(error))
 smooth = pd.Series(error).ewm(span=105).mean() #smooths the errors (2% new error, 98% previous value)
 smooth[:250] = smooth[:500].mean() #replaces the first 250 values with a normal average
